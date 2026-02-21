@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrimonial Biodata Form</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    background:#fff;
+    width:100%;
+    max-width:750px;
+    border-radius:15px;
+    padding:30px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+.section-title{
+    margin:20px 0 10px;
+    font-weight:600;
+    color:#444;
+    border-left:4px solid #667eea;
+    padding-left:8px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-size:14px;
+    font-weight:500;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+input:focus,select:focus,textarea:focus{
+    outline:none;
+    border-color:#667eea;
+}
+
+.error{
+    color:red;
+    font-size:12px;
+    margin-top:3px;
+}
+
+.invalid{
+    border:1px solid red !important;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#667eea;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#764ba2;
+}
+
+#preview{
+    width:150px;
+    height:180px;
+    object-fit:cover;
+    margin-top:10px;
+    display:none;
+    border:2px solid #667eea;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Matrimonial Biodata Form</h1>
+
+<form id="biodataForm">
+
+<div class="section-title">Personal Information</div>
+
+<div class="form-group">
+<label>Name</label>
+<input type="text" id="name">
+<div class="error" id="nameError"></div>
+</div>
+
+<div class="form-group">
+<label>Gender</label>
+<select id="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+<div class="error" id="genderError"></div>
+</div>
+
+<div class="form-group">
+<label>Birth Date</label>
+<input type="date" id="birthdate">
+<div class="error" id="birthError"></div>
+</div>
+
+<div class="form-group">
+<label>Birth Place</label>
+<input type="text" id="birthplace">
+<div class="error" id="birthplaceError"></div>
+</div>
+
+<div class="form-group">
+<label>Religion</label>
+<select id="religion">
+<option value="">Select Religion</option>
+<option>Islam</option>
+<option>Hindu</option>
+<option>Christian</option>
+</select>
+<div class="error" id="religionError"></div>
+</div>
+
+<div class="form-group">
+<label>Height (Example: 5 ft 9 in)</label>
+<input type="text" id="height">
+<div class="error" id="heightError"></div>
+</div>
+
+<div class="form-group">
+<label>Blood Group</label>
+<select id="blood">
+<option value="">Select</option>
+<option>O+</option>
+<option>A+</option>
+<option>B+</option>
+<option>AB+</option>
+</select>
+<div class="error" id="bloodError"></div>
+</div>
+
+<div class="section-title">Family Information</div>
+
+<div class="form-group">
+<label>Father Name</label>
+<input type="text" id="father">
+<div class="error" id="fatherError"></div>
+</div>
+
+<div class="form-group">
+<label>Mother Name</label>
+<input type="text" id="mother">
+<div class="error" id="motherError"></div>
+</div>
+
+<div class="form-group">
+<label>Contact Number</label>
+<input type="text" id="contact">
+<div class="error" id="contactError"></div>
+</div>
+
+<div class="form-group">
+<label>Address</label>
+<textarea id="address"></textarea>
+<div class="error" id="addressError"></div>
+</div>
+
+<div class="form-group">
+<label>Upload Photo</label>
+<input type="file" id="photo" accept="image/*">
+<img id="preview">
+<div class="error" id="photoError"></div>
+</div>
+
+<button type="submit">Submit Biodata</button>
+
+</form>
+</div>
+
+<script>
+
+const form = document.getElementById("biodataForm");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(validateForm()){
+        alert("Form Submitted Successfully!");
+        form.reset();
+        document.getElementById("preview").style.display="none";
+    }
+});
+
+function validateForm(){
+    let valid=true;
+
+    function setError(id,msg){
+        document.getElementById(id+"Error").innerText=msg;
+        document.getElementById(id).classList.add("invalid");
+        valid=false;
+    }
+
+    function clearError(id){
+        document.getElementById(id+"Error").innerText="";
+        document.getElementById(id).classList.remove("invalid");
+    }
+
+    const name=document.getElementById("name").value.trim();
+    if(name.length<3 || !/^[A-Za-z ]+$/.test(name)){
+        setError("name","Minimum 3 letters only");
+    }else clearError("name");
+
+    const gender=document.getElementById("gender").value;
+    if(gender==="") setError("gender","Please select gender");
+    else clearError("gender");
+
+    const birthplace=document.getElementById("birthplace").value.trim();
+    if(birthplace.length<2) setError("birthplace","Enter valid place");
+    else clearError("birthplace");
+
+    const religion=document.getElementById("religion").value;
+    if(religion==="") setError("religion","Select religion");
+    else clearError("religion");
+
+    const height=document.getElementById("height").value.trim();
+    if(!/^\d\s?ft\s?\d\s?in$/.test(height)){
+        setError("height","Format: 5 ft 9 in");
+    }else clearError("height");
+
+    const blood=document.getElementById("blood").value;
+    if(blood==="") setError("blood","Select blood group");
+    else clearError("blood");
+
+    const father=document.getElementById("father").value.trim();
+    if(!/^[A-Za-z ]+$/.test(father)) setError("father","Letters only");
+    else clearError("father");
+
+    const mother=document.getElementById("mother").value.trim();
+    if(!/^[A-Za-z ]+$/.test(mother)) setError("mother","Letters only");
+    else clearError("mother");
+
+    const contact=document.getElementById("contact").value.trim();
+    if(!/^\d{10,}$/.test(contact)) setError("contact","Minimum 10 digits");
+    else clearError("contact");
+
+    const address=document.getElementById("address").value.trim();
+    if(address.length<5) setError("address","Minimum 5 characters");
+    else clearError("address");
+
+    const photo=document.getElementById("photo").files[0];
+    if(!photo){
+        setError("photo","Upload image");
+    }else if(photo.size>5*1024*1024){
+        setError("photo","Max size 5MB");
+    }else clearError("photo");
+
+    return valid;
+}
+
+document.getElementById("photo").addEventListener("change",function(){
+    const file=this.files[0];
+    const preview=document.getElementById("preview");
+    if(file){
+        const reader=new FileReader();
+        reader.onload=function(e){
+            preview.src=e.target.result;
+            preview.style.display="block";
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+</script>
+</body>
+</html>
